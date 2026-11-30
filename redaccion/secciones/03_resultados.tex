@@ -1,0 +1,67 @@
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Cobertura efectiva del índice y desempeño de la calibración}
+\label{subsec:res_cobertura}
+
+La Figura~\ref{fig:mapa_estaciones} muestra la distribución espacial de las \num{18} estaciones oficiales y su cobertura efectiva de SPEI-6 entre junio de 2000 y diciembre de 2023 (sobre \num{283} ventanas posibles por estación). La serie principal alcanzó \num{4723} observaciones válidas (\SI{92.72}{\percent} del máximo teórico de \num{5094}), con coberturas individuales entre \SI{80.2}{\percent} (Pozo Colorado, PCOL, \num{227} ventanas) y \SI{97.5}{\percent} (CONC, LUQUE, MINGA y Pedro Juan Caballero, PJC, \num{276} ventanas cada una; Tabla~S3).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{fig1_mapa_estaciones}
+  \caption{Distribución geográfica de las \num{18} estaciones meteorológicas oficiales por región (Oriental, $n = 14$; Occidental o Chaco, $n = 4$) y porcentaje de ventanas válidas del SPEI-6 entre junio de 2000 y diciembre de 2023 (sobre \num{283} ventanas potenciales). Contorno nacional basado en geoBoundaries (ADM0, licencia CC~BY~4.0).}
+  \label{fig:mapa_estaciones}
+\end{figure}
+
+El ajuste paramétrico mediante Pearson Tipo~III por L-momentos convergió sin fallos en los \num{216} grupos estación--mes (\num{0} fallos), logrando una media global de \num{-0.001} y desviación estándar de \num{0.983}, con \SI{94.91}{\percent} de los grupos aprobando la prueba de normalidad de Shapiro--Wilk ($p > 0.05$) y un ajuste global de Kolmogorov--Smirnov satisfactorio ($D = 0.012$, $p = 0.530$; Tabla~S4). Apenas \num{12} observaciones (\SI{0.25}{\percent}) alcanzaron el límite de recorte inferior en $\varepsilon = 10^{-6}$ ($\text{SPEI-6} = -4.753$). En contraste, la calibración por mes calendario eliminó el ciclo estacional medio de las medianas mensuales (Figura~S1), que oscilaron entre \num{-0.036} (febrero) y \num{+0.039} (marzo), aunque los mínimos más profundos se registraron tanto en meses estivales como invernales.
+
+\subsection{Evolución espacio-temporal, frecuencia e intensidad}
+\label{subsec:res_evolucion}
+
+La matriz estación--mes (Figura~\ref{fig:matriz_spei}) evidencia una fuerte coherencia temporal en las anomalías hídricas de la red, alternando fases húmedas extendidas (como 2014--2017) con episodios secos generalizados en 2003, 2006, 2009, 2012 y el ciclo prolongado 2019--2023.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_matriz_estacion_tiempo}
+  \caption{Matriz estación--mes del índice SPEI-6 entre junio de 2000 y diciembre de 2023. Las estaciones se ordenan de norte a sur dentro de la Región Occidental (arriba) y Oriental (abajo); las celdas en gris claro indican ventanas sin datos válidos (\texttt{NaN}).}
+  \label{fig:matriz_spei}
+\end{figure}
+
+En escala anual (Figura~\ref{fig:evolucion_anual}a y Tabla~S5), la proporción de meses-estación en condición de sequía ($\text{SPEI-6} \le -1.00$) alcanzó máximos relativos en 2003 (\SI{29.91}{\percent}; \num{64}/\num{214}), 2009 (\SI{20.37}{\percent}; \num{44}/\num{216}), 2012 (\SI{24.39}{\percent}; \num{50}/\num{205}) y 2023 (\SI{25.51}{\percent}; \num{50}/\num{196}), culminando con un máximo absoluto en 2020 de \SI{49.76}{\percent} (\num{105}/\num{211} meses-estación válidos; \num{52} severos o extremos y \num{14} extremos), año en el que se iniciaron \num{22} episodios independientes. No obstante, al descontar la dependencia serial sobre los \num{23} años completos (2001--2023), la tendencia lineal en la frecuencia anual no resultó estadísticamente significativa ($\text{Sen} = +0.251\text{ pp/año}$, Mann--Kendall modificado $Z = 0.79$, $p = 0.4282$). Tampoco fue significativa la diferencia global entre 2012--2023 (\SI{17.50}{\percent}) y 2000--2011 (\SI{13.57}{\percent}): $+\SI{3.93}{\text{ pp}}$ ($\text{IC}_{95\%}: [-6.02, +10.77]\text{ pp}$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_evolucion_anual}
+  \caption{Evolución anual de las condiciones de sequía (2000--2023): (a)~porcentaje de meses-estación válidos bajo umbrales moderado ($\le -1.0$), severo ($\le -1.5$) y extremo ($\le -2.0$), con el denominador anual válido anotado sobre cada barra y el número de episodios iniciados en el eje derecho; (b)~intensidad media condicional ($\text{SPEI-6} \le -1.0$) y mínimo puntual anual en la red.}
+  \label{fig:evolucion_anual}
+\end{figure}
+
+Por el contrario, la intensidad media condicional durante los meses en sequía (Figura~\ref{fig:evolucion_anual}b) mostró un agravamiento estadísticamente significativo entre ambos subperíodos: pasó de una media de \num{-1.427} (mediana \num{-1.312}) en 2000--2011 a \num{-1.583} (mediana \num{-1.449}) en 2012--2023, lo que representa una intensificación de \num{-0.156} unidades de índice ($\text{IC}_{95\%}: [-0.234, -0.038]$). Los promedios anuales más severos de toda la serie se concentraron en 2022 (\num{-1.75}), 2023 (\num{-1.71}), 2019 (\num{-1.66}) y 2020 (\num{-1.61}), junto con 2009 (\num{-1.63}). Este deterioro de la intensidad condicional se mantuvo consistente al evaluar las variantes alternativas sin recorte en colas (GLO: $-0.117$), Hargreaves--Samani ($-0.140$) y SPI-6 ($-0.100$).
+
+\subsection{Persistencia y severidad de episodios}
+\label{subsec:res_episodios}
+
+Se identificaron \num{275} episodios independientes de sequía ($\text{SPEI-6} \le -1.00$), de los cuales \num{242} son completos (\SI{88.0}{\percent}), \num{20} censurados a derecha y \num{13} censurados a izquierda, con apenas \num{1} episodio atravesando el límite de diciembre de 2011. La duración mediana fue de \num{2.0} meses tanto en 2000--2011 ($n = 128$, $\text{RIC} = 2.0$, rango intercuartílico \num{1.0}--\num{3.0}, media \num{2.52} meses) como en 2012--2023 ($n = 147$, $\text{RIC} = 3.0$, rango \num{1.0}--\num{4.0}, media \num{2.80} meses; Figura~\ref{fig:duracion_episodios}). El contraste de medias mediante \textit{cluster bootstrap} por año de inicio no alcanzó significancia estadística ($+\SI{0.287}{\text{ meses}}$, $\text{IC}_{95\%}: [-0.389, +0.898]$), resultado inalterado al restringir el análisis a los \num{242} episodios completos (\num{2.49} vs. \num{2.92} meses) o a episodios estrictamente contenidos en cada subperíodo.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig4_duracion_episodios}
+  \caption{Distribución discreta completa de la duración continua de los episodios de sequía ($\text{SPEI-6} \le -1.00$) entre 2000--2011 ($n = 128$) y 2012--2023 ($n = 147$).}
+  \label{fig:duracion_episodios}
+\end{figure}
+
+No obstante, la cola superior de persistencia y la severidad acumulada ($S = \sum |\text{SPEI-6}|$) aumentaron durante el segundo subperíodo: la severidad acumulada media pasó de \num{3.60} (2000--2011) a \num{4.43} (2012--2023), y la duración máxima aumentó de \num{10} meses (CMEZA 2005--2006 y SEST 2007) a \num{15} meses continuos en Caazapá (octubre de 2019 a diciembre de 2020; $S = 24.36$) y \num{14} meses en Luque (octubre de 2019 a noviembre de 2020; $S = 30.38$; Tabla~S6).
+
+\subsection{Coincidencia espacial mensual y análisis de sensibilidad}
+\label{subsec:res_coincidencia_sens}
+
+La serie mensual de coincidencia simultánea entre estaciones disponibles (Figura~\ref{fig:coincidencia_spi}a) revela picos puntuales de amplia sincronía en agosto de 2003 (\SI{66.7}{\percent}; \num{12}/\num{18}) y abril de 2009 (\SI{66.7}{\percent}; \num{12}/\num{18}), superados durante el evento reciente en noviembre de 2019 (\SI{83.3}{\percent}; \num{15}/\num{18} estaciones en sequía y \SI{61.1}{\percent} en sequía severa o extrema) y julio de 2020 (\SI{77.8}{\percent}; \num{14}/\num{18}). Al incorporar la autocorrelación serial ($\text{factor}_{\text{ACF}} = 4.77$), la coincidencia mensual no exhibió tendencia lineal significativa entre junio de 2000 y diciembre de 2023 (Mann--Kendall modificado $Z = 0.35$, $p = 0.7237$; pendiente $+0.275\text{ pp/año}$, $\text{IC}_{95\%}: [-0.533, +0.583]$). Aunque la prueba exploratoria de Pettitt sobre la serie mensual sugiere un cambio de nivel hacia agosto de 2019 (de \SI{12.4}{\percent} a \SI{31.9}{\percent}), dicho cambio no resulta significativo al eliminar la autocorrelación en escala anual ($p = 0.2553$). A nivel descriptivo regional, la incidencia agregada de sequía fue similar entre la Región Oriental (\SI{15.74}{\percent}, $n = 3705$) y la Occidental (\SI{14.83}{\percent}, $n = 1018$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_coincidencia_mensual_y_spi}
+  \caption{(a)~Serie mensual del porcentaje de estaciones válidas simultáneamente en sequía moderada o mayor ($\le -1.0$) y severa o mayor ($\le -1.5$); (b)~diferencia mensual de coincidencia simultánea entre el índice multivariado (SPEI-6) y el basado únicamente en precipitación (SPI-6).}
+  \label{fig:coincidencia_spi}
+\end{figure}
+
+El análisis de sensibilidad (Figura~S2 y Tabla~S4) confirma que los patrones globales son consistentes ante cambios en la distribución paramétrica, el método de estimación, el tratamiento de faltantes y la fórmula de $\text{ETP}$: la proporción total de meses en sequía oscila estrechamente entre \SI{14.99}{\percent} (Hargreaves--Samani) y \SI{17.04}{\percent} (GLO), manteniendo entre \SI{95.15}{\percent} (PE3~MLE) y \SI{97.31}{\percent} (GLO) de concordancia categórica con la serie principal ($r = 0.960$ y $0.988$, respectivamente). En comparación con el índice univariado SPI-6 (Figura~\ref{fig:coincidencia_spi}b), el contraste global en 2012--2023 no es estadísticamente significativo ($+\SI{0.80}{\text{ pp}}$, $\text{IC}_{95\%}: [-1.18, +1.87]$), aunque en el año crítico 2020 la proporción anual registrada con el SPEI-6 (\SI{49.76}{\percent}) superó en $+\SI{5.21}{\text{ pp}}$ a la del SPI-6 (\SI{44.55}{\percent}), alcanzando $+\SI{7.11}{\text{ pp}}$ bajo Hargreaves--Samani (\SI{51.66}{\percent}).

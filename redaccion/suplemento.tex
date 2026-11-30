@@ -1,0 +1,261 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{
+  detect-all,
+  output-decimal-marker = {,},
+  group-separator = {,},
+  group-minimum-digits = 4
+}
+\usepackage{graphicx}
+\graphicspath{{../output/figuras/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{threeparttable}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, labelsep=period}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{\textbf{Material Suplementario}\\
+\large Características de las sequías en Paraguay durante 2000--2023 mediante el índice SPEI-6}
+\author{Hernán J. Vargas Ojeda}
+\date{}
+
+\begin{document}
+\maketitle
+
+% --- Tabla S1 ---
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Listado de las \num{18} estaciones meteorológicas terrestres oficiales (2000--2023) y su completitud diaria nativa por variable (\num{8766} días teóricos por estación).}
+\label{tab:s1_estaciones}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{5.8cm}ccrr}
+\toprule
+\textbf{ID} & \textbf{Nombre completo} & \textbf{Lat. (\unit{\degree})} & \textbf{Lon. (\unit{\degree})} & \textbf{Comp. $T_{\text{med}}$ (\unit{\percent})} & \textbf{Comp. $P$ (\unit{\percent})} \\
+\midrule
+\multicolumn{6}{l}{\textit{Región Occidental o Chaco ($n = 4$)}} \\
+MCAL  & Aeropuerto de Mariscal Estigarribia & $-22.03$ & $-60.62$ & 99.91 & 98.95 \\
+PTOC  & Puerto Casado                         & $-22.16$ & $-57.94$ & 98.79 & 98.54 \\
+PCOL  & Pozo Colorado                         & $-23.50$ & $-58.79$ & 97.64 & 97.73 \\
+GBRU  & Gral. José María Bruguez              & $-24.74$ & $-58.84$ & 99.24 & 98.98 \\
+\midrule
+\multicolumn{6}{l}{\textit{Región Oriental ($n = 14$)}} \\
+PJC   & Aeródromo de Pedro Juan Caballero     & $-22.64$ & $-55.83$ & 99.87 & 99.56 \\
+CONC  & Aeródromo de Concepción               & $-23.44$ & $-57.43$ & 99.94 & 99.94 \\
+SPED  & Aeródromo de San Pedro del Ycuamandyyú & $-24.03$ & $-57.02$ & 96.67 & 96.84 \\
+SGUA  & Aeródromo de Salto del Guairá         & $-24.03$ & $-54.35$ & 97.31 & 97.02 \\
+SEST  & San Estanislao                        & $-24.67$ & $-56.46$ & 98.37 & 98.12 \\
+LUQUE & Aeropuerto Int. Silvio Pettirossi     & $-25.24$ & $-57.51$ & 99.86 & 99.98 \\
+MINGA & Aeropuerto Int. Guaraní (Minga Guazú) & $-25.50$ & $-54.77$ & 99.94 & 99.97 \\
+COVIE & Coronel Oviedo                        & $-25.52$ & $-56.41$ & 99.37 & 98.87 \\
+VILL  & Villarrica del Espíritu Santo         & $-25.75$ & $-56.44$ & 98.75 & 98.65 \\
+CAAZ  & Caazapá                               & $-26.17$ & $-56.36$ & 99.65 & 99.40 \\
+SJBA  & San Juan Bautista                     & $-26.67$ & $-57.13$ & 94.50 & 95.57 \\
+CMEZA & Base Aérea de Capitán Meza            & $-26.83$ & $-55.33$ & 98.37 & 98.97 \\
+PILAR & Aeródromo de Pilar                    & $-26.88$ & $-58.32$ & 99.44 & 99.46 \\
+ENCAR & Encarnación                           & $-27.34$ & $-55.87$ & 98.20 & 97.90 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Nota:} La estación Paraguarí (PARA; \qty{-25.60}{\degree} S, \qty{-57.15}{\degree} O) fue excluida por iniciar sus registros el 1 de abril de 2006 (\num{2282} días faltantes; \qty{26.03}{\percent} de la serie).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% --- Tabla S2 ---
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Resultados de validación cruzada (\textit{hold-out}) para los procedimientos de imputación de temperatura media diaria y brechas cortas de precipitación.}
+\label{tab:s2_validacion}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{6.2cm}rrrr}
+\toprule
+\textbf{Variable} & \textbf{Método evaluado} & \textbf{$n$ eval.} & \textbf{Sesgo} & \textbf{MAE} & \textbf{RMSE} \\
+\midrule
+$T_{\text{med}}$ (\unit{\celsius}) & Capa 1: $(T_{\text{mín}}+T_{\text{máx}})/2$ directo & 153\,315 & $+0.844$ & 1.163 & 1.557 \\
+$T_{\text{med}}$ (\unit{\celsius}) & Capa 1: $(T_{\text{mín}}+T_{\text{máx}})/2$ sin sesgo (CV) & 153\,315 & $0.000$ & 0.918 & 1.298 \\
+$T_{\text{med}}$ (\unit{\celsius}) & Capa 2: Vecina directa (bloques \num{7} d) & 3\,780 & $-0.137$ & 1.250 & 1.658 \\
+$T_{\text{med}}$ (\unit{\celsius}) & Capa 2: Vecina + sesgo mensual (bloques \num{7} d) & 3\,780 & $+0.004$ & 1.037 & 1.391 \\
+$T_{\text{med}}$ (\unit{\celsius}) & Capa 3: Interpolación lineal (\num{1}--\num{3} d) & 6\,480 & $+0.032$ & 1.744 & 2.398 \\
+\midrule
+$P_{\text{mes}}$ (\unit{\milli\meter}) & Suma parcial \num{1} d ausente ($0\text{ mm}$ implícito) & 719 & $-5.03$ & 5.03 & 14.28 \\
+$P_{\text{mes}}$ (\unit{\milli\meter}) & Razón normal vecina (\num{1} d ausente) & 719 & $-0.37$ & 4.41 & 11.93 \\
+$P_{\text{mes}}$ (\unit{\milli\meter}) & Suma parcial \num{2} d ausentes ($0\text{ mm}$ implícito) & 717 & $-8.41$ & 8.41 & 21.55 \\
+$P_{\text{mes}}$ (\unit{\milli\meter}) & Razón normal vecina (\num{2} d ausentes) & 717 & $+0.06$ & 7.14 & 17.38 \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+% --- Tabla S3 ---
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Cobertura mensual de precipitación (sobre \num{288} meses por estación) y ventanas válidas de SPEI-6 (sobre \num{283} posibles entre junio de 2000 y diciembre de 2023) según criterio de agregación.}
+\label{tab:s3_cobertura}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Estación} & \multicolumn{3}{c}{\textbf{Lluvia válida (/288)}} & \multicolumn{3}{c}{\textbf{SPEI-6 válido (/283)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & \textbf{Estricta} & \textbf{Validada} & \textbf{Previa} & \textbf{Estricta} & \textbf{Validada} & \textbf{Previa} \\
+\midrule
+CAAZ  & 268 & 284 & 286 & 222 & 269 & 276 \\
+CMEZA & 260 & 281 & 285 & 203 & 265 & 274 \\
+CONC  & 283 & 286 & 288 & 267 & 276 & 283 \\
+COVIE & 255 & 282 & 286 & 185 & 263 & 272 \\
+ENCAR & 265 & 281 & 283 & 214 & 260 & 267 \\
+GBRU  & 255 & 284 & 284 & 190 & 264 & 259 \\
+LUQUE & 286 & 286 & 288 & 276 & 276 & 283 \\
+MCAL  & 255 & 285 & 287 & 165 & 270 & 277 \\
+MINGA & 285 & 286 & 288 & 270 & 276 & 283 \\
+PCOL  & 235 & 274 & 280 & 142 & 227 & 243 \\
+PILAR & 261 & 285 & 288 & 204 & 270 & 283 \\
+PJC   & 282 & 286 & 285 & 262 & 276 & 275 \\
+PTOC  & 260 & 279 & 282 & 194 & 257 & 260 \\
+SEST  & 223 & 284 & 283 & 105 & 269 & 263 \\
+SGUA  & 252 & 272 & 275 & 182 & 237 & 250 \\
+SJBA  & 203 & 280 & 272 &  96 & 250 & 230 \\
+SPED  & 249 & 277 & 279 & 155 & 257 & 264 \\
+VILL  & 274 & 281 & 283 & 237 & 261 & 268 \\
+\midrule
+\textbf{Total red} & \textbf{4\,651} & \textbf{5\,073} & \textbf{5\,102} & \textbf{3\,569} & \textbf{4\,723} & \textbf{4\,810} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Nota:} \textit{Estricta}: \qty{100}{\percent} de días observados; \textit{Validada} (serie principal): \qty{100}{\percent} de días cubiertos tras estimación espacial en brechas de \num{1}--\num{3} días; \textit{Previa}: suma parcial $\ge \num{25}$ días. En todas las estaciones se obtuvieron \num{288}/\num{288} meses válidos de $T_{\text{med}}$. En \textit{Estricta}, \num{21} grupos no alcanzaron el mínimo muestral para Pearson Tipo~III (\num{3398} ventanas finales).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% --- Tabla S4 ---
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\caption{Diagnóstico de ajuste paramétrico (\num{216} grupos estación--mes) y comparación de sensibilidad entre variantes del índice.}
+\label{tab:s4_sensibilidad}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Variante} & \textbf{$n$ SPEI-6} & \textbf{Fallos} & \textbf{Clips} & \textbf{SW (\unit{\percent})} & \textbf{$p_{\text{KS}}$} & \textbf{Seq. (\unit{\percent})} & \textbf{P1 (\unit{\percent})} & \textbf{P2 (\unit{\percent})} & \textbf{2020 (\unit{\percent})} \\
+\midrule
+1. Principal (PE3 L-mom, Thorn.)            & 4\,723 & 0 & 12 & 94.9 & 0.530 & 15.54 & 13.57 & 17.50 & 49.76 \\
+2. Distribución GLO (L-mom)                 & 4\,723 & 0 &  0 & 99.1 & 0.007 & 17.04 & 15.14 & 18.93 & 50.24 \\
+3. Estimación PE3 (MLE)                     & 4\,723 & 0 & 27 & 88.0 & 0.146 & 16.41 & 14.50 & 18.30 & 50.71 \\
+4. Lluvia estricta (\qty{100}{\percent} obs.) & 3\,398 & 21 &  9 & 95.4 & 0.510 & 15.39 & 13.19 & 17.91 & 46.63 \\
+5. Regla previa lluvia ($\ge 25$ d)         & 4\,810 & 0 & 12 & 95.4 & 0.473 & 15.45 & 12.57 & 18.09 & 46.30 \\
+6. ETP Hargreaves--Samani                   & 4\,521 & 0 &  8 & 94.9 & 0.302 & 15.09 & 13.55 & 16.55 & 51.66 \\
+7. SPI-6 Gamma (solo lluvia)                & 4\,723 & 0 &  0 & 95.4 & 0.268 & 16.15 & 15.61 & 16.69 & 44.55 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Nota:} SW (\unit{\percent}): porcentaje de grupos con $p > 0.05$ en la prueba de Shapiro--Wilk. P1: 2000--2011; P2: 2012--2023. En GLO, \num{53} grupos presentaron $t_3 \le 0$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% --- Tabla S5 ---
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Serie anual completa de indicadores de sequía (junio de 2000 a diciembre de 2023) sobre meses-estación válidos.}
+\label{tab:s5_anual}
+\begin{tabular}{rrrrrrrrc}
+\toprule
+\textbf{Año} & \textbf{Válidos} & \textbf{Seq. ($\le -1$)} & \textbf{\unit{\percent} Seq.} & \textbf{Sev. ($\le -1.5$)} & \textbf{Ext. ($\le -2$)} & \textbf{Ep. inic.} & \textbf{Int. media} & \textbf{Mínimo (Est.)} \\
+\midrule
+2000 & 126 &   1 &  0.79 &  0 &  0 &  1 & $-1.21$ & $-1.21$ (CONC) \\
+2001 & 216 &  24 & 11.11 &  3 &  2 & 13 & $-1.44$ & $-4.75$ (CONC) \\
+2002 & 216 &  27 & 12.50 &  5 &  0 & 16 & $-1.29$ & $-1.92$ (SPED) \\
+2003 & 214 &  64 & 29.91 & 24 &  9 & 19 & $-1.51$ & $-4.75$ (COVIE) \\
+2004 & 208 &  19 &  9.13 &  1 &  0 & 10 & $-1.24$ & $-1.87$ (PILAR) \\
+2005 & 190 &  30 & 15.79 &  9 &  0 & 12 & $-1.37$ & $-1.89$ (PJC) \\
+2006 & 175 &  34 & 19.43 &  4 &  1 & 12 & $-1.27$ & $-2.16$ (CMEZA) \\
+2007 & 179 &  31 & 17.32 & 12 &  2 & 10 & $-1.49$ & $-4.75$ (CONC) \\
+2008 & 199 &  30 & 15.08 &  8 &  2 & 14 & $-1.38$ & $-2.15$ (LUQUE) \\
+2009 & 216 &  44 & 20.37 & 21 &  5 & 12 & $-1.63$ & $-4.75$ (MCAL) \\
+2010 & 214 &   5 &  2.34 &  4 &  0 &  2 & $-1.63$ & $-1.93$ (GBRU) \\
+2011 & 198 &  10 &  5.05 &  1 &  0 &  7 & $-1.27$ & $-1.58$ (PJC) \\
+2012 & 205 &  50 & 24.39 & 17 &  2 & 17 & $-1.47$ & $-4.75$ (MINGA) \\
+2013 & 204 &  34 & 16.67 & 16 &  4 & 16 & $-1.52$ & $-2.45$ (SPED) \\
+2014 & 214 &  25 & 11.68 & 11 &  5 &  8 & $-1.59$ & $-3.13$ (COVIE) \\
+2015 & 213 &  14 &  6.57 &  8 &  4 &  4 & $-1.61$ & $-2.43$ (CONC) \\
+2016 & 206 &   8 &  3.88 &  1 &  0 &  8 & $-1.21$ & $-1.90$ (COVIE) \\
+2017 & 206 &   9 &  4.37 &  1 &  0 &  5 & $-1.15$ & $-1.51$ (SPED) \\
+2018 & 204 &  24 & 11.76 &  5 &  2 & 12 & $-1.56$ & $-4.75$ (ENCAR) \\
+2019 & 213 &  38 & 17.84 & 23 &  9 & 17 & $-1.66$ & $-2.87$ (MINGA) \\
+2020 & 211 & 105 & 49.76 & 52 & 14 & 22 & $-1.61$ & $-4.75$ (GBRU) \\
+2021 & 144 &  31 & 21.53 & 11 &  3 & 12 & $-1.52$ & $-4.75$ (CONC) \\
+2022 & 156 &  27 & 17.31 & 17 &  8 & 13 & $-1.75$ & $-2.87$ (MCAL) \\
+2023 & 196 &  50 & 25.51 & 25 & 12 & 13 & $-1.71$ & $-4.75$ (CONC) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- Tabla S6 ---
+\begin{table}[htbp]
+\centering
+\small
+\begin{threeparttable}
+\caption{Principales episodios individuales de sequía ($\text{SPEI-6} \le -1.00$) ordenados por duración continua.}
+\label{tab:s6_episodios}
+\begin{tabular}{lllrrc}
+\toprule
+\textbf{Estación} & \textbf{Inicio} & \textbf{Fin} & \textbf{Duración (meses)} & \textbf{Severidad ($S$)} & \textbf{Mínimo SPEI-6} \\
+\midrule
+CAAZ  & 2019-10 & 2020-12 & 15 & 24.36 & $-2.77$ \\
+LUQUE & 2019-10 & 2020-11 & 14 & 30.38 & $-3.86$ \\
+SJBA  & 2020-04 & 2021-02 & 11 & 17.05 & $-2.03$ \\
+PILAR & 2020-01 & 2020-10 & 10 & 15.80 & $-2.55$ \\
+CMEZA & 2005-12 & 2006-09 & 10 & 14.30 & $-2.16$ \\
+PTOC  & 2019-10 & 2020-07 & 10 & 14.12 & $-1.84$ \\
+SEST  & 2007-02 & 2007-11 & 10 & 12.55 & $-1.58$ \\
+VILL  & 2008-10 & 2009-05 &  8 &  9.80 & $-1.78$ \\
+PILAR & 2003-03 & 2003-10 &  8 &  9.58 & $-1.41$ \\
+MINGA & 2019-09 & 2020-03 &  7 & 12.76 & $-2.87$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Nota:} Los \num{10} episodios listados son completos (delimitados en ambos extremos por meses válidos $> -1.00$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\clearpage
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figS1_estacionalidad_mensual}
+  \caption{Distribución por mes calendario del SPEI-6 calibrado mensualmente mediante Pearson Tipo~III por L-momentos (junio de 2000 a diciembre de 2023).}
+  \label{fig:s1_estacionalidad}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figS2_sensibilidad_variantes}
+  \caption{Comparación de sensibilidad en la frecuencia de meses-estación en sequía ($\text{SPEI-6} \le -1.00$) para los subperíodos 2000--2011, 2012--2023 y el año pico 2020.}
+  \label{fig:s2_sensibilidad}
+\end{figure}
+
+\end{document}

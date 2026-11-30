@@ -1,0 +1,141 @@
+% !TEX program = pdflatex
+% !BIB program = bibtex
+\documentclass[11pt,a4paper]{article}
+
+% --- Codificación, idioma y tipografía ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Márgenes, interlineado y numeración de líneas ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+% Descomentar la línea siguiente al momento de enviar a revisión por pares:
+% \usepackage{lineno}
+% \linenumbers
+
+% --- Matemática y unidades físicas/estadísticas ---
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{
+  detect-all,
+  output-decimal-marker = {,}, % Cambiar a {,} si la versión final va en revista en español
+  group-separator = {,},
+  group-minimum-digits = 4,
+  per-mode = symbol
+}
+
+% --- Gráficos y tablas ---
+\usepackage{graphicx}
+\graphicspath{{../output/figuras/}} % Lee directo lo exportado desde Python
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=period
+}
+
+% --- Citas y bibliografía (estilo autor-año compatible con Springer/APA) ---
+\usepackage[authoryear,round]{natbib}
+% Nota: en envío final a Springer se suele usar \bibliographystyle{spbasic} o {apalike}
+\bibliographystyle{apalike}
+
+% --- Autores y afiliaciones ---
+\usepackage{authblk}
+\renewcommand\Authands{ y } % Cambiar a { and } si se traduce al inglés
+
+% --- Colores e hipervínculos (cargar al final) ---
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,65,130}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue
+]{hyperref}
+
+% --- Macro auxiliar para rutas de tablas generadas desde Python ---
+\newcommand{\tablapath}{../output/tablas/}
+
+% =========================================================================
+% METADATOS DEL MANUSCRITO (Título recomendado en revisión)
+% =========================================================================
+\title{\textbf{Características de las sequías en Paraguay durante 2000--2023 mediante el índice SPEI-6}}
+
+\author[1,*]{Hernán J. Vargas Ojeda}
+
+% definir si los orientadores figuran
+% como coautores (con contribuciones CRediT) o en Agradecimientos.
+
+\affil[1]{Departamento de Estadística, Facultad de Ciencias Exactas y Naturales, Universidad Nacional de Asunción, San Lorenzo, Paraguay}
+\affil[*]{Autor de correspondencia: \href{mailto:hjvargaso@gmail.com}{hjvargaso@gmail.com}}
+
+\date{} % Sin fecha automática para manuscrito de revista
+
+% =========================================================================
+\begin{document}
+% =========================================================================
+
+\maketitle
+
+% --- Resumen en español ---
+\begin{abstract}
+\noindent
+Este estudio caracteriza la variabilidad de la  frecuencia, intensidad, persistencia y coincidencia entre estaciones meteorológicas terrestres de las sequías en Paraguay durante 2000--2023 mediante el Índice de Precipitación-Evapotranspiración Estandarizado a seis meses (SPEI-6). A partir de registros diarios de \num{18} estaciones terrestres oficiales de la Dirección de Meteorología e Hidrología (DMH), se aplicó un control de los datos en su consistencia interna y espacial (verificación cruzada entre estaciones), una imputación térmica jerárquica con corrección de sesgo (\qty{100}{\percent} de completitud mensual) y una estimación espacial validada únicamente en brechas pluviales de \num{1}--\num{3} días, exigiendo \qty{100}{\percent} de días cubiertos por mes (\num{4723}/\num{5094} ventanas SPEI-6 válidas; \qty{92.72}{\percent}). La evapotranspiración potencial (ETP) se calculó con el método de Thornthwaite ajustado astronómicamente al hemisferio sur, y la estandarización se efectuó por estación y mes calendario mediante Pearson Tipo~III por L-momentos. Al incorporar la autocorrelación serial y la dependencia espacial mediante Mann--Kendall modificado y \textit{Moving Block Bootstrap} multivariado, no se observa una tendencia lineal significativa en la frecuencia anual ni en la coincidencia mensual de estaciones meteorológicas. Sin embargo, la intensidad media condicional de los meses en sequía empeoró significativamente de \num{-1.427} (2000--2011) a \num{-1.583} (2012--2023; diferencia de \num{-0.156}, $\text{IC}_{95\%}: [-0.234, -0.038]$), y el episodio de 2019--2023 concentró los máximos históricos de coincidencia simultánea (\qty{83.3}{\percent} en noviembre de 2019), frecuencia anual (\qty{49.76}{\percent} en 2020) y duración individual (\num{14}--\num{15} meses). Los patrones fueron consistentes en seis análisis de sensibilidad metodológica (concordancia $\ge \qty{95.15}{\percent}$).
+\vspace{0.5em}
+
+\noindent\textbf{Palabras clave:} Sequía; SPEI; validación cruzada; sensibilidad; Paraguay.
+\end{abstract}
+
+% --- Abstract en inglés ---
+\begin{otherlanguage}{english}
+\begin{abstract}
+\noindent
+This study characterizes the variability of frequency, intensity, persistence, and concurrence of droughts in Paraguay across land-based meteorological stations during 2000--2023 using the six-month Standardized Precipitation-Evapotranspiration Index (SPEI-6). Based on daily records from \num{18} official surface stations of the Dirección de Meteorología e Hidrología (DMH), the data were checked for internal and spatial consistency (cross-verification between stations), bias-corrected hierarchical temperature imputation (\qty{100}{\percent} monthly completeness), and validated spatial estimation restricted to \num{1}--\num{3}-day precipitation gaps while requiring \qty{100}{\percent} monthly day coverage (\num{4723}/\num{5094} valid SPEI-6 windows; \qty{92.72}{\percent}). Potential evapotranspiration (PET) was estimated with Thornthwaite's method using exact Southern Hemisphere astronomical day-length factors, and standardization was performed per station and calendar month via L-moments Pearson Type~III fitting. Accounting for serial autocorrelation and spatial dependence through modified Mann--Kendall tests and multivariate moving block bootstrapping, no statistically significant linear trend is found in annual drought frequency or monthly meteorological station coincidence. Conversely, conditional drought intensity significantly worsened from \num{-1.427} (2000--2011) to \num{-1.583} (2012--2023; difference \num{-0.156}, \SI{95}{\percent}~CI: $[-0.234, -0.038]$), while the 2019--2023 event concentrated record station coincidence (\qty{83.3}{\percent} in November 2019), annual frequency (\qty{49.76}{\percent} in 2020), and individual spell duration (\num{14}--\num{15} months). Findings remained robust across six methodological sensitivity experiments (categorical agreement $\ge \qty{95.15}{\percent}$).
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} Drought; SPEI; cross-validation; sensitivity; Paraguay.
+\end{abstract}
+\end{otherlanguage}
+
+\clearpage
+
+% =========================================================================
+% CUERPO MODULAR DEL ARTÍCULO (C16: Resultados y Discusión separados)
+% =========================================================================
+\input{secciones/01_introduccion}
+\input{secciones/02_metodologia}
+\input{secciones/03_resultados}
+\input{secciones/04_discusion}
+\input{secciones/05_conclusiones}
+
+% =========================================================================
+% DECLARACIONES OBLIGATORIAS DE REVISTA
+% =========================================================================
+\section*{Agradecimientos}
+El autor agradece al Prof. Dr. Gonzalo Martin Vicente y al Prof. Dr. Gustavo Ignacio Rivas M. por su orientación académica y comentarios metodológicos durante el desarrollo de la investigación de base de este trabajo, así como a la Dirección de Meteorología e Hidrología (DMH/DINAC) por la provisión de los registros meteorológicos oficiales.
+
+\section*{Material suplementario}
+El Material Suplementario adjunto en línea contiene la caracterización de estaciones y completitud nativa (Tabla~S1), la validación cruzada de imputación térmica y pluvial (Tabla~S2), la cobertura mensual por criterio de lluvia (Tabla~S3), los diagnósticos de ajuste y sensibilidad metodológica (Tabla~S4), la serie anual completa con denominadores válidos (Tabla~S5), los episodios de mayor duración (Tabla~S6) y las Figuras~S1--S2.
+
+\section*{Declaración de disponibilidad de datos y código}
+Los registros meteorológicos diarios primarios fueron provistos oficialmente por la Dirección de Meteorología e Hidrología (DMH) de la Dirección Nacional de Aeronáutica Civil (DINAC) del Paraguay (Expediente N.º 213042/2024) y están sujetos a las condiciones de uso de dicha institución. El código fuente en Python, los scripts de procesamiento, las tablas derivadas y las banderas de control de calidad e imputación se encuentran disponibles en \url{https://github.com/hvargasojeda/variabilidad-sequia-paraguay}. % Verificar URL final del nuevo repo
+
+\section*{Declaración de conflicto de intereses}
+El autor declara no tener conflictos de intereses que puedan influir en los resultados presentados en este manuscrito.
+
+% =========================================================================
+% BIBLIOGRAFÍA
+% =========================================================================
+\bibliography{bibliography}
+
+\end{document}

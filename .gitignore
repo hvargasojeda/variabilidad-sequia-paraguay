@@ -25,9 +25,15 @@ Thumbs.db
 # Archivos de datos y salida
 # NUNCA subas datos brutos o resultados al repositorio, especialmente si son grandes
 # o contienen información sensible.
-/data/
+/data/crudo
 /output/
 
 # Archivos de dependencias (si usas Poetry o Pipenv)
 poetry.lock
 Pipfile.lock
+
+# Archivos temporales de latex
+*.aux, *.bbl, *.blg, *.log, *.out, *.synctex.gz, *.fdb_latexmk, *.fls
+
+# Time tracking files
+time_log.json
