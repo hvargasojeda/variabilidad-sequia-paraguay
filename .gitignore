@@ -33,7 +33,17 @@ poetry.lock
 Pipfile.lock
 
 # Archivos temporales de latex
-*.aux, *.bbl, *.blg, *.log, *.out, *.synctex.gz, *.fdb_latexmk, *.fls
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.toc
+*.lof
+*.lot
 
 # Time tracking files
 time_log.json
