@@ -1,8 +1,9 @@
-# Variabilidad y persistencia de las sequías en Paraguay durante 2000–2023 mediante el índice SPEI-6
+# Características de las sequías en Paraguay durante
+2000–2023 mediante el índice SPEI-6
 
 Repositorio oficial del código fuente, flujo de procesamiento reproducible y archivos fuente en LaTeX del artículo:
 
-> **Vargas Ojeda, H. J.** (2026). *Variabilidad y persistencia de las sequías en Paraguay durante 2000–2023 mediante el índice SPEI-6*. Departamento de Estadística, Facultad de Ciencias Exactas y Naturales (FACEN), Universidad Nacional de Asunción.
+> **Vargas Ojeda, H. J.** (2026). *Características de las sequías en Paraguay durante 2000–2023 mediante el índice SPEI-6*. Departamento de Estadística, Facultad de Ciencias Exactas y Naturales (FACEN), Universidad Nacional de Asunción.
 
 *(Versión fija asociada al envío / revisión: etiqueta `v1.0-submission` en Git).*
 
