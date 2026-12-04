@@ -29,7 +29,7 @@ variabilidad-sequia-paraguay/
 │   ├── secciones/          # Secciones modulares (01_introduccion.tex ... 05_conclusiones.tex)
 │   ├── articulo.tex        # Manuscrito principal
 │   ├── suplemento.tex      # Material Suplementario (Tablas S1–S6, Figuras S1–S2)
-│   └── bibliography.bib    # Bibliografía depurada
+│   └── bibliography.bib    # Bibliografía
 ├── src/
 │   ├── analisis/           # Scripts numerados del pipeline (01 a 05)
 │   └── utilidades/         # Módulos auxiliares
